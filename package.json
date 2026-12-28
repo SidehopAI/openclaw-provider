@@ -1,0 +1,61 @@
+{
+  "name": "@sidehop/openclaw-provider",
+  "version": "0.1.0",
+  "description": "Sidehop model provider for OpenClaw: 40+ open models, 17 of them uncensored, through one API.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Sidehop (https://sidehop.com/)",
+  "homepage": "https://sidehop.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SidehopAI/openclaw-provider.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SidehopAI/openclaw-provider/issues"
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "sidehop",
+    "llm",
+    "uncensored",
+    "model-provider"
+  ],
+  "files": [
+    "index.js",
+    "models.js",
+    "openclaw.plugin.json",
+    "assets"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "update-catalog": "node scripts/update-catalog.js"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.12.0"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ],
+    "providers": [
+      "sidehop"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.12.0",
+      "minGatewayVersion": "2026.12.0"
+    },
+    "build": {
+      "openclawVersion": "2026.12.22",
+      "pluginSdkVersion": "2026.12.22"
+    }
+  }
+}
